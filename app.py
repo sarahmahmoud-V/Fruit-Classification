@@ -19,6 +19,10 @@ Run locally with:   streamlit run app.py
 import io
 import json
 from pathlib import Path
+import joblib
+import numpy as np
+import streamlit as st
+from PIL import Image, ImageOps
 import sys
 import os
 
@@ -31,11 +35,6 @@ try:
 except Exception as e:
     st.error(f"OpenCV import failed: {repr(e)}")
     st.stop()
-
-import joblib
-import numpy as np
-import streamlit as st
-from PIL import Image, ImageOps
 
 # The exact functions used during training (copied from processing.ipynb).
 from feature_extraction import (
